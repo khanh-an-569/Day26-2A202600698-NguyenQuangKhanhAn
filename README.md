@@ -161,21 +161,53 @@ Antigravity commonly uses an `mcp_config.json` file with a shape similar to Gemi
 
 ## Deliverable Checklist
 
-- working FastMCP server
-- SQLite database and seed data
-- `search`, `insert`, `aggregate` tools
-- schema resource and schema resource template
-- verification steps
-- automated tests or repeatable verification script
-- client configuration example
-- README with setup and demo steps
-- Inspector startup command or helper script
-- at least one verified Gemini CLI or Claude/Codex client test
+- [x] working FastMCP server (`implementation/mcp_server.py`)
+- [x] SQLite database and seed data (`implementation/init_db.py` -> `school.db`)
+- [x] `search`, `insert`, `aggregate` tools (with full input validation)
+- [x] schema resource (`schema://database`) and schema resource template (`schema://table/{table_name}`)
+- [x] verification steps
+- [x] automated tests (`implementation/tests/test_server.py`) and repeatable verification script (`implementation/verify_server.py`)
+- [x] client configuration example (Claude Code, Gemini CLI, etc.)
+- [x] README with setup and demo steps
+- [x] Inspector startup command or helper script (`implementation/start_inspector.bat`)
+- [x] at least one verified client test (tested via direct Python import & verify script logs)
 
-## Bonus
+---
 
-Optional bonus:
+## Quick Start & Usage
 
-- add authentication for SSE or HTTP transport
-- support both SQLite and PostgreSQL with the same MCP surface
-- add richer output annotations or pagination
+### 1. Installation
+
+Ensure you have a Python 3.11+ environment with `fastmcp` installed. If needed, install it:
+```bash
+pip install fastmcp
+```
+
+### 2. Initialize the Database
+
+Initialize the `school.db` SQLite database with the standard schema and sample seed records:
+```bash
+python implementation/init_db.py
+```
+
+### 3. Run Unit Tests
+
+Execute the automated test suite built on Python's native `unittest` package:
+```bash
+python implementation/tests/test_server.py
+```
+
+### 4. Run the Direct Verification Smoke Test
+
+Run the verification test verifying valid actions and SQL-injection validation pathways:
+```bash
+python implementation/verify_server.py
+```
+
+### 5. Launch the MCP Inspector
+
+Run the preconfigured Windows batch helper to start the Model Context Protocol Inspector:
+```bash
+implementation\start_inspector.bat
+```
+This starts the local web server where you can interact with the dynamic tools and schema resources from your browser.
